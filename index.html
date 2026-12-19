@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="author" content="Saahil Zameer Shaik, Prompt Techies"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PULSEFIT: Built for Day One (concept)</title>
 <meta name="description" content="PULSEFIT, a fitness studio concept by TECHIES STUDIO.">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
@@ -46,6 +46,20 @@ h2{font-size:clamp(2.8rem,7vw,5.6rem);margin-bottom:24px}
 .final{text-align:center;background:var(--lime);color:#000}.final h2{font-size:clamp(3rem,9vw,8rem)}.final .btn{background:#000;color:var(--lime)}
 footer{padding:34px 0;color:var(--muted);font-size:.8rem}footer a{color:var(--muted)}
 @media(max-width:880px){.hero,.story,.res.on{grid-template-columns:1fr}.hero .img{min-height:60vh}.ans,.stories{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;height:auto}.grid .ph{aspect-ratio:1}.quiz{padding:28px}}
+</style>
+
+<style id="ts-motion">
+@keyframes ts-up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes ts-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+header h1,header .hero h1,.hero h1{animation:ts-up 1s cubic-bezier(.22,1,.36,1) .15s both}
+header p,.hero p{animation:ts-up 1s cubic-bezier(.22,1,.36,1) .35s both}
+header .btn,.hero .btn,.hero form,header .search{animation:ts-up 1s cubic-bezier(.22,1,.36,1) .55s both}
+.ph img,.pic img{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+[data-r] .ph img,[data-r].ph img{transform:scale(1.08)}[data-r].in .ph img,[data-r].in.ph img{transform:scale(1)}
+.ph:hover img{transform:scale(1.05)!important}
+.ts-credit{display:block;margin-top:8px;opacity:.85}
+.ts-bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;background:currentColor;opacity:.6}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -95,7 +109,7 @@ footer{padding:34px 0;color:var(--muted);font-size:.8rem}footer a{color:var(--mu
 <h2>Day one is free.</h2><p style="margin:10px 0 30px;font-size:1.1rem">Your first class, a body scan and a coach consult, on us.</p>
 <a class="btn" href="#" onclick="alert('This is a design concept by TECHIES STUDIO.');return false">Claim my free class</a></div></section>
 
-<footer><div class="w">© 2026 PULSEFIT. A design concept by TECHIES STUDIO; the gym, people and results are fictional. <span id="cr"></span></div></footer>
+<footer><div class="w">© 2026 PULSEFIT. A design concept by TECHIES STUDIO; the gym, people and results are fictional. <span class="ts-credit">Designed &amp; built by Saahil Zameer Shaik · TECHIES STUDIO, a Prompt Techies company.</span><span id="cr"></span></div></footer>
 <script>
 const Q=[["What's your main goal?",["Lose weight","Get stronger","Learn to fight","Move without pain"]],["How fit do you feel today?",["Just starting","Some experience","Pretty fit","Athlete"]],["When can you train?",["Early morning","Lunch break","Evening","Weekends"]]];
 const R=[["Ignite HIIT","45-minute intervals that burn fat and build your engine. Scaled to any level.","hiit"],["Iron Hour","Coached barbell strength with a programme that grows with you.","strength"],["Knockout","Bag work, footwork and combos. Confidence comes with the gloves.","boxing"],["Reset Flow","Mobility and breathing to undo the desk and move freely again.","coach"]];
@@ -108,5 +122,6 @@ start();
 document.querySelectorAll('[data-r]').forEach(e=>new IntersectionObserver(([x],o)=>{if(x.isIntersecting){e.classList.add('in');o.disconnect()}},{threshold:.15}).observe(e));
 fetch('img/credits.json').then(r=>r.json()).then(c=>cr.innerHTML='Photos: '+c.map(i=>`<a href="${i.source}">${i.creator}</a> (${i.license})`).join(' · '));
 </script>
+<script>{const b=document.createElement('div');b.className='ts-bar';document.body.appendChild(b);const h=document.querySelector('header.hero,.hero');addEventListener('scroll',()=>{const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;b.style.width=(m>0?y/m*100:0)+'%';if(h&&getComputedStyle(h).backgroundImage.includes('url'))h.style.backgroundPositionY=`calc(50% + ${y*0.3}px)`},{passive:true})}</script>
 </body>
 </html>
