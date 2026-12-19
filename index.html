@@ -1,100 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PULSEFIT: Train Loud (concept)</title>
-<meta name="description" content="PULSEFIT, a fitness studio concept designed by TECHIES STUDIO.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PULSEFIT: Built for Day One (concept)</title>
+<meta name="description" content="PULSEFIT, a fitness studio concept by TECHIES STUDIO.">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0b0d;--lime:#c8ff2e;--pink:#ff3d7f;--card:#16161a;--muted:#9a9aa3}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:#f4f4f5;font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.55}
-h1,h2,h3{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.95;font-weight:400}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-nav{display:flex;justify-content:space-between;align-items:center;height:76px}
-.logo{font-family:Anton,sans-serif;font-size:1.7rem;text-decoration:none;color:#fff}
-.logo span{color:var(--lime)}
-nav ul{display:flex;gap:26px;list-style:none}nav a{color:#ddd;text-decoration:none}
-.btn{display:inline-block;background:var(--lime);color:#000;font-weight:600;padding:14px 26px;border-radius:0;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.btn.alt{background:transparent;color:#fff;outline:2px solid #fff;outline-offset:-2px}
-.hero{padding:70px 0 40px;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(4rem,13vw,11rem)}
-.hero h1 .o{-webkit-text-stroke:2px var(--lime);color:transparent}
-.hero p{max-width:440px;color:var(--muted);margin:24px 0 30px;font-size:1.1rem}
-.pulse{position:absolute;right:-40px;top:60px;width:44vw;max-width:520px;opacity:.9}
-.pulse path{stroke:var(--pink);stroke-width:6;fill:none;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s ease forwards infinite}
-@keyframes draw{60%,100%{stroke-dashoffset:0}}
-.marquee{background:var(--lime);color:#000;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:Anton,sans-serif;font-size:1.6rem;text-transform:uppercase}
-.marquee div{display:inline-block;animation:slide 18s linear infinite}
-@keyframes slide{to{transform:translateX(-50%)}}
-section{padding:90px 0}
-h2{font-size:clamp(2.8rem,7vw,5.5rem);margin-bottom:30px}
-.classes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cls{background:var(--card);padding:26px;border-top:4px solid var(--lime);min-height:220px;display:flex;flex-direction:column}
-.cls:nth-child(even){border-color:var(--pink)}
-.cls h3{font-size:2rem;margin-bottom:10px}
-.cls p{color:var(--muted);flex:1}
-.cls small{font-weight:600;color:#fff;margin-top:14px}
-.sched{width:100%;border-collapse:collapse;margin-top:10px}
-.sched th,.sched td{text-align:left;padding:16px 10px;border-bottom:1px solid #26262c}
-.sched th{color:var(--muted);font-weight:400;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em}
-.sched td b{color:var(--lime)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.plan{border:1px solid #2a2a30;padding:34px}
-.plan.hot{background:var(--lime);color:#000;border:0}
-.plan.hot li{color:#111}
-.plan .amt{font-family:Anton,sans-serif;font-size:3.6rem}
-.plan .amt small{font-family:"Space Grotesk";font-size:1rem}
-.plan ul{list-style:none;margin:18px 0 26px;color:var(--muted)}
-.plan li{padding:6px 0}
-.plan.hot .btn{background:#000;color:var(--lime)}
-footer{border-top:1px solid #222;padding:36px 0;color:var(--muted);font-size:.88rem}
-@media(max-width:900px){nav ul{display:none}.classes{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}.pulse{display:none}}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:#f4f4f5;font-family:"Space Grotesk",sans-serif;line-height:1.55}
+h1,h2,h3{font-family:Anton,sans-serif;text-transform:uppercase;line-height:.95;font-weight:400}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+[data-r]{opacity:0;transform:translateY(40px);transition:.9s}[data-r].in{opacity:1;transform:none}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;background:linear-gradient(#0b0b0d,transparent)}
+.logo{font-family:Anton,sans-serif;font-size:1.7rem;color:#fff;text-decoration:none}.logo span{color:var(--lime)}
+.btn{display:inline-block;background:var(--lime);color:#000;padding:15px 28px;text-decoration:none;border:0;font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.hero .t{display:flex;flex-direction:column;justify-content:center;padding:120px 6% 60px}
+.hero h1{font-size:clamp(3.6rem,8.5vw,8rem)}
+.hero h1 span{color:var(--lime)}
+.hero p{color:var(--muted);max-width:420px;margin:24px 0 30px;font-size:1.1rem}
+.hero .img{background:url(img/strength.webp) center/cover;position:relative}
+.hero .img::after{content:"DAY 1";position:absolute;bottom:24px;right:24px;font-family:Anton;font-size:5rem;color:var(--lime);-webkit-text-stroke:0;opacity:.9}
+section{padding:110px 0}
+.tag{color:var(--lime);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;margin-bottom:16px}
+h2{font-size:clamp(2.8rem,7vw,5.6rem);margin-bottom:24px}
+.story{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.story p{color:#c9c9cf;margin-bottom:16px;font-size:1.08rem}
+.before{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.before div{background:var(--card);padding:20px}.before b{display:block;font-family:Anton;font-size:3rem;color:var(--pink)}.before div+div b{color:var(--lime)}
+.ph{overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.3) contrast(1.1)}
+.quiz{background:var(--card);padding:50px;border-left:6px solid var(--lime)}
+.q h3{font-size:2.2rem;margin-bottom:20px}
+.ans{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ans button{background:#0b0b0d;color:#fff;border:1px solid #2e2e35;padding:18px;text-align:left;font:inherit;font-size:1.05rem;cursor:pointer;transition:.2s}
+.ans button:hover{border-color:var(--lime);color:var(--lime)}
+.bar{height:4px;background:#2a2a30;margin-bottom:30px}.bar i{display:block;height:100%;background:var(--lime);transition:.4s;width:0}
+.res{display:none;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.res.on{display:grid}
+.res .ph{aspect-ratio:4/3}
+.res h3{font-size:3.2rem;color:var(--lime);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;height:480px}
+.grid .ph{position:relative}.grid .ph span{position:absolute;left:14px;bottom:12px;font-family:Anton;font-size:1.8rem;text-transform:uppercase;text-shadow:0 2px 12px #000}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.st{border:1px solid #26262c;padding:28px}.st b{font-family:Anton;font-size:3rem;color:var(--lime);display:block}.st p{color:#c9c9cf;margin:10px 0}.st span{color:var(--muted);font-size:.85rem}
+.final{text-align:center;background:var(--lime);color:#000}.final h2{font-size:clamp(3rem,9vw,8rem)}.final .btn{background:#000;color:var(--lime)}
+footer{padding:34px 0;color:var(--muted);font-size:.8rem}footer a{color:var(--muted)}
+@media(max-width:880px){.hero,.story,.res.on{grid-template-columns:1fr}.hero .img{min-height:60vh}.ans,.stories{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;height:auto}.grid .ph{aspect-ratio:1}.quiz{padding:28px}}
 </style>
 </head>
 <body>
-<nav class="wrap"><a class="logo" href="#">PULSE<span>FIT</span></a>
-<ul><li><a href="#classes">Classes</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#join">Membership</a></li></ul>
-<a class="btn" href="#join">Free trial</a></nav>
+<nav><a class="logo" href="#">PULSE<span>FIT</span></a><a class="btn" href="#quiz">Find my class</a></nav>
 
-<section class="hero"><div class="wrap">
-<h1>Train<br><span class="o">loud.</span><br>Live strong.</h1>
-<p>High-energy group training, expert coaches and a community that shows up. Your first class is on us.</p>
-<a class="btn" href="#join">Claim free class</a> <a class="btn alt" href="#schedule">View schedule</a>
-</div>
-<svg class="pulse" viewBox="0 0 520 200" aria-hidden="true"><path d="M0 100 H150 L180 40 L215 170 L250 20 L285 150 L310 100 H520"/></svg>
-</section>
+<header class="hero">
+<div class="t"><p class="tag">Strength &amp; conditioning studio</p>
+<h1>Everyone has a <span>day one.</span><br>Make today yours.</h1>
+<p>No mirrors full of six-packs. No judgement. Coaches who remember your name and your goal.</p>
+<a class="btn" href="#quiz">Take the 20-second quiz →</a></div>
+<div class="img" role="img" aria-label="Loaded barbell on a gym floor"></div>
+</header>
 
-<div class="marquee" aria-hidden="true"><div>Strength ✦ HIIT ✦ Boxing ✦ Mobility ✦ Spin ✦ Strength ✦ HIIT ✦ Boxing ✦ Mobility ✦ Spin ✦&nbsp;</div><div>Strength ✦ HIIT ✦ Boxing ✦ Mobility ✦ Spin ✦ Strength ✦ HIIT ✦ Boxing ✦ Mobility ✦ Spin ✦&nbsp;</div></div>
+<section><div class="w story">
+<div data-r><p class="tag">Why we exist</p><h2>Arjun hated gyms.</h2>
+<p>At 29, coach Arjun Nair was 32 kg overweight and too embarrassed to walk into a gym full of people who already looked fit.</p>
+<p>A friend trained him in a garage, three mornings a week. No mirrors, no ego, just progress written on a whiteboard.</p>
+<p>PULSEFIT is that garage, grown up: a place built for the person walking in on their first day.</p>
+<div class="before"><div><b>112 kg</b>Arjun, day one</div><div><b>80 kg</b>Arjun, 14 months later</div></div></div>
+<div class="ph" style="aspect-ratio:3/4" data-r><img src="img/boxing.webp" alt="Athlete training with boxing gloves" loading="lazy"></div>
+</div></section>
 
-<section id="classes"><div class="wrap">
-<h2>Pick your fight</h2>
-<div class="classes">
-<div class="cls"><h3>Ignite HIIT</h3><p>45 minutes of intervals that torch calories and build engine.</p><small>All levels · 45 min</small></div>
-<div class="cls"><h3>Iron Hour</h3><p>Coached barbell strength with progressive programming.</p><small>Intermediate · 60 min</small></div>
-<div class="cls"><h3>Knockout</h3><p>Bag work, footwork and combos. No experience needed.</p><small>All levels · 50 min</small></div>
-<div class="cls"><h3>Reset Flow</h3><p>Mobility and breath work to recover and move better.</p><small>All levels · 40 min</small></div>
+<section id="quiz"><div class="w">
+<p class="tag">Find your fit</p><h2>Three questions.<br>One perfect class.</h2>
+<div class="quiz" data-r>
+<div class="bar"><i id="bar"></i></div>
+<div class="q" id="q"></div>
+<div class="res" id="res"><div class="ph"><img id="rimg" alt=""></div><div><p class="tag">Your match</p><h3 id="rname"></h3><p id="rdesc" style="color:#c9c9cf;margin-bottom:24px"></p><a class="btn" href="#join">Book a free trial</a> <button class="btn" style="background:none;color:#fff;outline:1px solid #fff" onclick="start()">Retake</button></div></div>
 </div></div></section>
 
-<section id="schedule"><div class="wrap">
-<h2>This week</h2>
-<table class="sched"><thead><tr><th>Time</th><th>Mon</th><th>Wed</th><th>Fri</th><th>Sat</th></tr></thead>
-<tbody>
-<tr><td><b>06:30</b></td><td>Ignite HIIT</td><td>Iron Hour</td><td>Ignite HIIT</td><td>Knockout</td></tr>
-<tr><td><b>12:15</b></td><td>Reset Flow</td><td>Knockout</td><td>Reset Flow</td><td>—</td></tr>
-<tr><td><b>18:30</b></td><td>Iron Hour</td><td>Ignite HIIT</td><td>Knockout</td><td>Iron Hour</td></tr>
-</tbody></table></div></section>
-
-<section id="join"><div class="wrap">
-<h2>Membership</h2>
-<div class="plans">
-<div class="plan"><h3>Starter</h3><div class="amt">₹1,999<small>/mo</small></div><ul><li>8 classes a month</li><li>Open gym access</li><li>App tracking</li></ul><a class="btn alt" href="#">Choose</a></div>
-<div class="plan hot"><h3>Unlimited</h3><div class="amt">₹3,499<small>/mo</small></div><ul><li>Unlimited classes</li><li>Monthly body scan</li><li>Guest passes</li></ul><a class="btn" href="#">Most popular</a></div>
-<div class="plan"><h3>Coach 1:1</h3><div class="amt">₹7,999<small>/mo</small></div><ul><li>8 personal sessions</li><li>Custom nutrition plan</li><li>Everything in Unlimited</li></ul><a class="btn alt" href="#">Choose</a></div>
+<section style="padding-top:0"><div class="w">
+<div class="grid">
+<div class="ph"><img src="img/coach.webp" alt="Group training outdoors with coach" loading="lazy"><span>Functional</span></div>
+<div class="ph"><img src="img/hiit.webp" alt="Athletes doing plank drills" loading="lazy"><span>HIIT</span></div>
+<div class="ph"><img src="img/boxing.webp" alt="Boxing training" loading="lazy" style="object-position:30%"><span>Knockout</span></div>
 </div></div></section>
 
-<footer><div class="wrap">© 2026 PULSEFIT. A design concept by TECHIES STUDIO, not a real gym.</div></footer>
+<section><div class="w">
+<p class="tag">Real day-ones</p><h2>They started where you are.</h2>
+<div class="stories">
+<div class="st" data-r><b>−18 kg</b><p>"I couldn't do one push-up. Last week I did fifty."</p><span>Meera, 41 · teacher</span></div>
+<div class="st" data-r><b>5K → 21K</b><p>"From gasping on a 5K to my first half marathon."</p><span>Rahul, 34 · engineer</span></div>
+<div class="st" data-r><b>0 → 80 kg</b><p>"My first deadlift was the empty bar. Now I pull 80."</p><span>Fatima, 27 · designer</span></div>
+</div></div></section>
+
+<section class="final" id="join"><div class="w" data-r>
+<h2>Day one is free.</h2><p style="margin:10px 0 30px;font-size:1.1rem">Your first class, a body scan and a coach consult, on us.</p>
+<a class="btn" href="#" onclick="alert('This is a design concept by TECHIES STUDIO.');return false">Claim my free class</a></div></section>
+
+<footer><div class="w">© 2026 PULSEFIT. A design concept by TECHIES STUDIO; the gym, people and results are fictional. <span id="cr"></span></div></footer>
+<script>
+const Q=[["What's your main goal?",["Lose weight","Get stronger","Learn to fight","Move without pain"]],["How fit do you feel today?",["Just starting","Some experience","Pretty fit","Athlete"]],["When can you train?",["Early morning","Lunch break","Evening","Weekends"]]];
+const R=[["Ignite HIIT","45-minute intervals that burn fat and build your engine. Scaled to any level.","hiit"],["Iron Hour","Coached barbell strength with a programme that grows with you.","strength"],["Knockout","Bag work, footwork and combos. Confidence comes with the gloves.","boxing"],["Reset Flow","Mobility and breathing to undo the desk and move freely again.","coach"]];
+let i=0,goal=0;
+function start(){i=0;res.classList.remove('on');q.style.display='';ask()}
+function ask(){bar.style.width=(i/3*100)+'%';const [t,a]=Q[i];q.innerHTML=`<h3>${t}</h3><div class="ans">${a.map((x,n)=>`<button data-n="${n}">${x}</button>`).join('')}</div>`;
+q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(i===0)goal=+b.dataset.n;if(++i<3)ask();else done()})}
+function done(){bar.style.width='100%';q.style.display='none';const r=R[goal];rname.textContent=r[0];rdesc.textContent=r[1];rimg.src='img/'+r[2]+'.webp';rimg.alt=r[0];res.classList.add('on')}
+start();
+document.querySelectorAll('[data-r]').forEach(e=>new IntersectionObserver(([x],o)=>{if(x.isIntersecting){e.classList.add('in');o.disconnect()}},{threshold:.15}).observe(e));
+fetch('img/credits.json').then(r=>r.json()).then(c=>cr.innerHTML='Photos: '+c.map(i=>`<a href="${i.source}">${i.creator}</a> (${i.license})`).join(' · '));
+</script>
 </body>
 </html>
