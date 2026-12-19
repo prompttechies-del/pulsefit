@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="author" content="Saahil Zameer Shaik, Prompt Techies"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PULSEFIT: Built for Day One (concept)</title>
+<title>PULSEFIT: Built for Day One</title>
 <meta name="description" content="PULSEFIT, a fitness studio concept by TECHIES STUDIO.">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -61,9 +61,34 @@ header .btn,.hero .btn,.hero form,header .search{animation:ts-up 1s cubic-bezier
 .ts-bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;background:currentColor;opacity:.6}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
-<nav><a class="logo" href="#">PULSE<span>FIT</span></a><a class="btn" href="#quiz">Find my class</a></nav>
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'><path fill='none' stroke='%23c8ff2e' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' d='M3 26h9l4-10 6 20 5-14 3 4h15'/></svg>"><style id="ts-up">
+.lg{display:inline-flex;align-items:center;gap:10px}.lg svg{width:1.6em;height:1.6em;flex:none}
+.lg-d{fill:none;stroke:var(--lgc,currentColor);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.lg-f{fill:var(--lgc,currentColor)}
+#ld{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--ldbg);color:var(--ldfg);transition:clip-path .9s cubic-bezier(.77,0,.18,1);clip-path:inset(0 0 0 0)}
+#ld.out{clip-path:inset(0 0 100% 0)}#ld .lg{font-size:clamp(28px,6vw,54px);font-weight:700;letter-spacing:.02em}
+#ld .lg-d{stroke-dasharray:200;stroke-dashoffset:200;animation:ldraw 1s cubic-bezier(.65,0,.35,1) forwards}
+#ld .lg-f{opacity:0;animation:lfade .5s .7s forwards}#ld b{display:inline-block;overflow:hidden}#ld b span{display:inline-block;transform:translateY(110%);animation:lup .7s cubic-bezier(.22,1,.36,1) .35s forwards}
+@keyframes ldraw{to{stroke-dashoffset:0}}@keyframes lfade{to{opacity:1}}@keyframes lup{to{transform:none}}
+.btn{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--ldacc)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::after{transform:translateX(120%)}
+img{transition:transform 1.2s cubic-bezier(.22,1,.36,1),filter .6s}
+.tsr{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}.tsr.on{opacity:1;transform:none}
+.tsx{clip-path:inset(12% 12% 12% 12% round 18px);transition:clip-path 1.3s cubic-bezier(.22,1,.36,1)}.tsx.on{clip-path:inset(0 0 0 0 round 0)}
+#lm{position:fixed;inset:0;z-index:999;display:none;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);padding:16px}
+#lm.open{display:grid;animation:lfade .3s both;opacity:0}
+#lm form{width:min(440px,100%);background:#fff;color:#141414;border-radius:18px;padding:28px;display:grid;gap:12px;transform:translateY(20px);animation:lup2 .5s cubic-bezier(.22,1,.36,1) forwards;font-family:inherit}
+@keyframes lup2{to{transform:none}}
+#lm h3{margin:0 0 4px;font-size:24px}#lm input{font:inherit;font-size:16px;padding:13px 14px;border:1px solid #d6d6d6;border-radius:10px;width:100%}
+#lm input:focus{outline:2px solid var(--ldacc);border-color:transparent}#lm .e{color:#c0262d;font-size:13px;min-height:1em;margin:-6px 0 0}
+#lm button{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:10px;background:var(--ldbg);color:var(--ldfg);cursor:pointer}
+#lm .x{position:absolute;top:18px;right:20px;background:none;color:#fff;font-size:30px;min-height:auto}
+#lm .ok{text-align:center;padding:14px 0}#lm .ok svg{width:64px;height:64px;stroke:var(--ldacc);fill:none;stroke-width:4;stroke-dasharray:120;stroke-dashoffset:120;animation:ldraw .8s .1s forwards}
+@media(prefers-reduced-motion:reduce){#ld{display:none}.tsr,.tsx{opacity:1;transform:none;clip-path:none}}
+:root{--ldbg:#0b0b0d;--ldfg:#ffffff;--ldacc:#c8ff2e}</style></head>
+<body><div id="ld" aria-hidden="true"><span class="lg" style="--lgc:#c8ff2e"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="lg-d" d="M3 26h9l4-10 6 20 5-14 3 4h15"/></svg><b><span>PULSEFIT</span></b></span></div>
+<nav><a class="logo" href="#"><span class="lg" style="--lgc:#c8ff2e"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="lg-d" d="M3 26h9l4-10 6 20 5-14 3 4h15"/></svg></span> PULSE<span>FIT</span></a><a class="btn" href="#quiz" data-lead>Find my class</a></nav>
 
 <header class="hero">
 <div class="t"><p class="tag">Strength &amp; conditioning studio</p>
@@ -107,7 +132,7 @@ header .btn,.hero .btn,.hero form,header .search{animation:ts-up 1s cubic-bezier
 
 <section class="final" id="join"><div class="w" data-r>
 <h2>Day one is free.</h2><p style="margin:10px 0 30px;font-size:1.1rem">Your first class, a body scan and a coach consult, on us.</p>
-<a class="btn" href="#" onclick="alert('This is a design concept by TECHIES STUDIO.');return false">Claim my free class</a></div></section>
+<a class="btn" href="#lead" data-lead>Claim my free class</a></div></section>
 
 <footer><div class="w">© 2026 PULSEFIT. A design concept by TECHIES STUDIO; the gym, people and results are fictional. <span class="ts-credit">Designed &amp; built by Saahil Zameer Shaik · TECHIES STUDIO, a Prompt Techies company.</span><span id="cr"></span></div></footer>
 <script>
@@ -123,5 +148,17 @@ document.querySelectorAll('[data-r]').forEach(e=>new IntersectionObserver(([x],o
 fetch('img/credits.json').then(r=>r.json()).then(c=>cr.innerHTML='Photos: '+c.map(i=>`<a href="${i.source}">${i.creator}</a> (${i.license})`).join(' · '));
 </script>
 <script>{const b=document.createElement('div');b.className='ts-bar';document.body.appendChild(b);const h=document.querySelector('header.hero,.hero');addEventListener('scroll',()=>{const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;b.style.width=(m>0?y/m*100:0)+'%';if(h&&getComputedStyle(h).backgroundImage.includes('url'))h.style.backgroundPositionY=`calc(50% + ${y*0.3}px)`},{passive:true})}</script>
-</body>
+<div id="lm" role="dialog" aria-modal="true" aria-labelledby="lmh"><button class="x" type="button" aria-label="Close">×</button><form novalidate><h3 id="lmh">Claim your free class</h3><input name="name" type="text" placeholder="Your name" aria-label="Your name" required><input name="phone" type="tel" placeholder="Phone number" aria-label="Phone number" required><input name="email" type="email" placeholder="Email" aria-label="Email" required><p class="e" id="lme"></p><button type="submit">Claim your free class</button></form></div><script>{
+const ld=document.getElementById('ld');addEventListener('load',()=>setTimeout(()=>{ld.classList.add('out');setTimeout(()=>ld.remove(),1000)},1300));setTimeout(()=>ld&&ld.classList.add('out'),3500);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('section h2,section p,section .card,section li,footer .w').forEach((el,i)=>{if(el.closest('#ld,#lm,header')||el.hasAttribute('data-r'))return;el.classList.add('tsr');el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+document.querySelectorAll('section img').forEach(el=>{if(el.closest('header'))return;el.parentElement.classList.add('tsx');io.observe(el.parentElement)});
+const lm=document.getElementById('lm'),fm=lm.querySelector('form'),er=document.getElementById('lme'),OK="You are in, {n}! Your free class pass is on its way. See you on Day One.",KEY='ts-lead-'+location.pathname;
+const open=e=>{e&&e.preventDefault();lm.classList.add('open');fm.querySelector('input').focus()},close=()=>lm.classList.remove('open');
+document.querySelectorAll('[data-lead]').forEach(a=>a.addEventListener('click',open));lm.querySelector('.x').onclick=close;lm.onclick=e=>{if(e.target===lm)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+fm.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(fm));for(const i of fm.querySelectorAll('input')){if(!i.value.trim()){er.textContent='Please fill in '+i.placeholder.toLowerCase()+'.';i.focus();return}
+if(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)){er.textContent='Please enter a valid email.';i.focus();return}if(i.type==='tel'&&i.value.replace(/\D/g,'').length<10){er.textContent='Please enter a 10-digit phone number.';i.focus();return}}
+try{const l=JSON.parse(localStorage.getItem(KEY)||'[]');l.push({...d,at:new Date().toString()});localStorage.setItem(KEY,JSON.stringify(l))}catch(_){}
+const n=document.createElement('div');n.className='ok';n.innerHTML='<svg viewBox="0 0 48 48"><path d="M12 25l8 8 16-17"/></svg><h3></h3>';n.querySelector('h3').textContent=OK.replace('{n}',d.name.split(' ')[0]);fm.replaceChildren(n)};
+}</script></body>
 </html>
